@@ -25,6 +25,8 @@ public class GameController {
 
 
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
+        key = KeyCode.LEFT;
+        lastKey = KeyCode.LEFT;
         this.snek = snek;
         this.coin = coin;
         this.gameView = gameView;
