@@ -94,7 +94,14 @@ public class GameController {
         }
 
         if (event.getCode().equals(KeyCode.P)) {
-            animation.stop();
+            if (animation.getStatus() == Animation.Status.RUNNING){
+                animation.pause();
+            }
+            else if (!snek.getDead() && !game.gameWon()){
+                animation.play();
+            }
+
+            
         }
 
         if (event.getCode().equals(KeyCode.TAB)) {
