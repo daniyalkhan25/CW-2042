@@ -38,8 +38,13 @@ public class GameController {
         animation.setRate(game.getSpeed());
     }
 
+    private void stopAnimation() {
+        animation.stop();
+    }
+
     private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
         if (snek.getDead()) {
+            stopAnimation();
             return;
         } else {
 
@@ -58,6 +63,9 @@ public class GameController {
                 game.incScore();
                 if (game.gameWon()) {
                     gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
+                    gameView.gameWon();
+                    gameView.updateScoreLabel();
+                    stopAnimation();
                     return;
                 }
                 newCoin();
@@ -76,7 +84,7 @@ public class GameController {
     }));
 
     public void handle(KeyEvent event) {
-        if (event.getCode().isArrowKey()) animation.play();
+        if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) animation.play();
 
         if (valKey(event.getCode()) && !keyPressed) {
             lastKey = key;
@@ -86,7 +94,14 @@ public class GameController {
         }
 
         if (event.getCode().equals(KeyCode.P)) {
-            animation.stop();
+            if (animation.getStatus() == Animation.Status.RUNNING){
+                animation.pause();
+            }
+            else if (!snek.getDead() && !game.gameWon()){
+                animation.play();
+            }
+
+            
         }
 
         if (event.getCode().equals(KeyCode.TAB)) {
@@ -109,6 +124,7 @@ public class GameController {
         }
 
         if (event.getCode().equals(KeyCode.ESCAPE)) {
+            animation.stop();
             MainMenuController mainMenuController = new MainMenuController();
             mainMenuController.getViewManager().getPrimaryStage().show();
             mainMenuController.getViewManager().getGameStage().close();
