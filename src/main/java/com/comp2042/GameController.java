@@ -63,6 +63,9 @@ public class GameController {
                 game.incScore();
                 if (game.gameWon()) {
                     gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
+                    gameView.gameWon();
+                    gameView.updateScoreLabel();
+                    stopAnimation();
                     return;
                 }
                 newCoin();
@@ -81,7 +84,7 @@ public class GameController {
     }));
 
     public void handle(KeyEvent event) {
-        if (event.getCode().isArrowKey()) animation.play();
+        if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) animation.play();
 
         if (valKey(event.getCode()) && !keyPressed) {
             lastKey = key;
