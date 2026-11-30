@@ -26,7 +26,7 @@ public class Obstacle {
         for (int i=0; i<amount; i++) {
             do {
                 p = new Point(rnd.nextInt(x), rnd.nextInt(y));
-            } while (coin.getPos().equals(p) || snek.getBody().contains(p) || snek.getHead().equals(p) || obstacles.contains(p));
+            } while (coin.getPos().equals(p) || snek.getBody().contains(p) || snek.getHead().equals(p) || obstacles.contains(p) || p.distance(snek.getHead()) < 3);
             
             obstacles.add(p);
         }
