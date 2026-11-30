@@ -38,8 +38,13 @@ public class GameController {
         animation.setRate(game.getSpeed());
     }
 
+    private void stopAnimation() {
+        animation.stop();
+    }
+
     private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
         if (snek.getDead()) {
+            stopAnimation();
             return;
         } else {
 
