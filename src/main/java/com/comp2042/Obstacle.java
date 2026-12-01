@@ -1,10 +1,10 @@
 package com.comp2042;
 
-import javafx.scene.paint.Color;
-
-import java.awt.*;
+import java.awt.Point;
 import java.util.ArrayList;
 import java.util.Random;
+
+import javafx.scene.paint.Color;
 
 public class Obstacle {
     private Color color = Color.BLACK;
@@ -25,8 +25,9 @@ public class Obstacle {
         Point p;
         for (int i=0; i<amount; i++) {
             do {
-                p = new Point(rnd.nextInt(x) + 1, rnd.nextInt(y));
-            } while (coin.getPos().equals(p) || snek.getBody().contains(p) || snek.getHead().equals(p));
+                p = new Point(rnd.nextInt(x), rnd.nextInt(y));
+            } while (coin.getPos().equals(p) || snek.getBody().contains(p) || snek.getHead().equals(p) || obstacles.contains(p) || p.distance(snek.getHead()) < 3);
+            
             obstacles.add(p);
         }
     }

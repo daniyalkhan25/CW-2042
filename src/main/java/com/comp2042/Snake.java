@@ -1,11 +1,11 @@
 package com.comp2042;
 
+import java.awt.Point;
+import java.util.ArrayList;
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
-
-import java.awt.*;
-import java.util.ArrayList;
 
 public class Snake {
     private Color headColor = Color.web("2eb872");
@@ -83,6 +83,11 @@ public class Snake {
                     head.setLocation(0, head.getY());
                 }
                 break;
+        }
+
+        if (!dead && obstacle.getObstacles().contains(head)){
+            head.setLocation(body.get(body.size() - 1));
+            dead = true;
         }
 
         if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
