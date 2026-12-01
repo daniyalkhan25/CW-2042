@@ -6,6 +6,7 @@ import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -32,6 +33,10 @@ public class GameController {
         this.gameView = gameView;
         this.game = game;
         this.stage = stage;
+
+        stage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
+        stage.setFullScreenExitHint("Press - or ESC to exit full screen");
+
 
         this.obstacle = obstacle;
         animation.setCycleCount(Animation.INDEFINITE);
@@ -109,7 +114,7 @@ public class GameController {
             gameView.scoreLabel.setText("Score: " + game.getScorePoints());
         }
 
-        if (event.getCode().equals(KeyCode.PLUS)) {
+        if (event.getCode().equals(KeyCode.PLUS) || event.getCode().equals(KeyCode.EQUALS)) {
             gameView.scaleToFullscreen(true, stage, obstacle, snek, coin);
             gameView.gameOverLabel.setStyle("-fx-font-size: 50;");
             gameView.gameWonLabel.setStyle("-fx-font-size: 50;");
@@ -117,18 +122,30 @@ public class GameController {
         }
 
         if (event.getCode().equals(KeyCode.MINUS)) {
-            gameView.scaleToFullscreen(false, stage, obstacle, snek, coin);
-            gameView.gameOverLabel.setStyle("-fx-font-size: 15;");
-            gameView.gameWonLabel.setStyle("-fx-font-size: 15;");
-            gameView.scoreLabel.setStyle("-fx-font-size: 15;");
+            exitFullscreen();
+
+            
         }
 
+
         if (event.getCode().equals(KeyCode.ESCAPE)) {
+            if (stage.isFullScreen()){
+                exitFullscreen();
+                return;
+            }
             animation.stop();
             MainMenuController mainMenuController = new MainMenuController();
             mainMenuController.getViewManager().getPrimaryStage().show();
             mainMenuController.getViewManager().getGameStage().close();
         }
+    }
+
+    private void exitFullscreen() {
+        gameView.scaleToFullscreen(false, stage, obstacle, snek, coin);
+        gameView.gameOverLabel.setStyle("-fx-font-size: 15;");
+        gameView.gameWonLabel.setStyle("-fx-font-size: 15;");
+        gameView.scoreLabel.setStyle("-fx-font-size: 15;");
+
     }
 
     private boolean valKey(KeyCode key) {
