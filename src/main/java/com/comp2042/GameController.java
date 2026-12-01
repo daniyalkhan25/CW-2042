@@ -8,6 +8,7 @@ import javafx.animation.Timeline;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -17,7 +18,7 @@ public class GameController {
     private GameView gameView;
     private Game game;
     private Stage stage;
-    private String coinSoundPath = "resources/views/res/coinSound.wav";
+    private final AudioClip coinSound = new AudioClip(getClass().getResource("/resources/views/res/coinSound.wav").toExternalForm());
     private Obstacle obstacle;
 
     public static KeyCode key = KeyCode.LEFT;
@@ -182,6 +183,7 @@ public class GameController {
     }
 
     private void powerCoin() {
+        coinSound.play();
         animation.setRate(game.getSpeed());
         snek.ignoreBorders(false);
         if (coin.getClass().equals(RainbowCoin.class)) {
