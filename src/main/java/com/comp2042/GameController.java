@@ -75,7 +75,7 @@ public class GameController {
                 powerCoin();
                 game.incScore();
                 if (game.gameWon()) {
-                    gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
+                    gameView.drawGrid(coin, snek, obstacle);
                     gameView.gameWon();
                     gameView.updateScoreLabel();
                     stopAnimation();
@@ -85,7 +85,7 @@ public class GameController {
             }
 
             if (!snek.getDead() || snek.hitSelf()) {
-                gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
+                gameView.drawGrid(coin, snek, obstacle);
             }
 
             gameView.gameWon();
@@ -170,7 +170,7 @@ public class GameController {
         gameView.gameOver(snek);
         gameView.updateScoreLabel();
 
-        gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
+        gameView.drawGrid(coin, snek, obstacle);
     }
 
     private void powerCoin() {
