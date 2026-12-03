@@ -23,7 +23,7 @@ public class GameController {
 
     public static KeyCode key = KeyCode.LEFT;
     public static KeyCode lastKey = KeyCode.LEFT;
-    private boolean keyPressed = false;
+    private final KeyQueue keyQueue = new KeyQueue(KeyCode.LEFT);
 
 
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
@@ -54,6 +54,13 @@ public class GameController {
             return;
         } else {
 
+            KeyCode next = keyQueue.next();
+            if (next != key){
+                lastKey = key;
+                key = next;
+                gameView.turnDir(snek);
+            }
+
             if (key.equals(KeyCode.LEFT)) {
                 snek.move('L');
             } else if (key.equals(KeyCode.RIGHT)) {
@@ -77,8 +84,6 @@ public class GameController {
                 newCoin();
             }
 
-            keyPressed = false;
-
             if (!snek.getDead() || snek.hitSelf()) {
                 gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
             }
@@ -92,12 +97,7 @@ public class GameController {
     public void handle(KeyEvent event) {
         if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) animation.play();
 
-        if (valKey(event.getCode()) && !keyPressed) {
-            lastKey = key;
-            key = event.getCode();
-            keyPressed = true;
-            gameView.turnDir(snek);
-        }
+        keyQueue.add(event.getCode());
 
         if (event.getCode().equals(KeyCode.P)) {
             if (animation.getStatus() == Animation.Status.RUNNING){
@@ -149,17 +149,6 @@ public class GameController {
 
     }
 
-    private boolean valKey(KeyCode key) {
-        if (!key.isArrowKey()) return false;
-        else {
-            if (key.equals(KeyCode.LEFT)) if (!this.key.equals(KeyCode.RIGHT)) return true;
-            if (key.equals(KeyCode.RIGHT)) if (!this.key.equals(KeyCode.LEFT)) return true;
-            if (key.equals(KeyCode.DOWN)) if (!this.key.equals(KeyCode.UP)) return true;
-            if (key.equals(KeyCode.UP)) return !this.key.equals(KeyCode.DOWN);
-            return false;
-        }
-    }
-
     private void reset() {
 
         animation.jumpTo(Duration.ZERO);
@@ -171,7 +160,8 @@ public class GameController {
 
         animation.setRate(game.getSpeed());
         key = KeyCode.LEFT;
-        keyPressed = false;
+        lastKey = KeyCode.LEFT;
+        keyQueue.reset(KeyCode.LEFT);
         game.resetScore();
         obstacle.reset();
 
