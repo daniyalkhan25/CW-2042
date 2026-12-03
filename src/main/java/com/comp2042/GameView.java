@@ -146,16 +146,25 @@ public class GameView {
             params.setFill(Color.TRANSPARENT);
             rotatedImage = snek.getImageViewTail().snapshot(params, null);
         } else if (index == 0) {
+            int dx = snek.getBody().get(1).x - snek.getBody().get(0).x;
+            int dy = snek.getBody().get(1).y - snek.getBody().get(0).y;
+
+            if (dx > 1) dx = -1;
+            if (dx < -1) dx = 1;
+            if (dy > 1) dy = -1;
+            if (dy < -1) dy = 1;
+
             int rotateTail;
-            if (snek.getBody().get(1).getX() == snek.getBody().get(0).getX() && snek.getBody().get(1).getY() == snek.getBody().get(0).getY() - 1) {
+            if (dy == -1) {
                 rotateTail = 0;
-            } else if (snek.getBody().get(1).getX() == snek.getBody().get(0).getX() && snek.getBody().get(1).getY() == snek.getBody().get(0).getY() + 1) {
+            } else if (dy == 1) {
                 rotateTail = 180;
-            } else if (snek.getBody().get(1).getX() == snek.getBody().get(0).getX() - 1 && snek.getBody().get(1).getY() == snek.getBody().get(0).getY()) {
+            } else if (dx == -1) {
                 rotateTail = 270;
             } else {
                 rotateTail = 90;
             }
+
             snek.getImageViewTail().setRotate(rotateTail);
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);
