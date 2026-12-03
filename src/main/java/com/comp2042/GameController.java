@@ -162,6 +162,7 @@ public class GameController {
         key = KeyCode.LEFT;
         lastKey = KeyCode.LEFT;
         keyQueue.reset(KeyCode.LEFT);
+        gameView.clearTurns();
         game.resetScore();
         obstacle.reset();
 

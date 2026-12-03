@@ -10,7 +10,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
@@ -30,11 +29,17 @@ public class GameView {
     private double initY;
     private double fullScale = 1;
     private boolean fullsize = false;
-    private int[][] turnArray = new int[MainMenuController.getxValue()][MainMenuController.getyValue()];
+    private int[][] turnArray;
 
     public GameView(Game game) {
         this.game = game;
+        clearTurns();
     }
+
+    public void clearTurns() {
+        turnArray = new int[game.getWidth()][game.getHeight()];
+    }
+
 
     public void makeScene(Scene scene, Snake snek, Coin coin) {
         Scene gameScene = scene;
@@ -58,7 +63,6 @@ public class GameView {
         scoreLabel = new Label("Score: " + game.getScorePoints());
         scoreLabel.setId("scoreLabel");
         scoreLabel.getStylesheets().add(css);
-        scoreLabel.setFont(new Font("Arial", 20));
         scoreLabel.setVisible(true);
     }
 
@@ -84,8 +88,6 @@ public class GameView {
             fullsize = false;
         }
 
-        gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
-        gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
         drawGrid(coin, snek, obstacle, gc, false, 0);
     }
 
@@ -140,16 +142,25 @@ public class GameView {
             params.setFill(Color.TRANSPARENT);
             rotatedImage = snek.getImageViewTail().snapshot(params, null);
         } else if (index == 0) {
+            int dx = snek.getBody().get(1).x - snek.getBody().get(0).x;
+            int dy = snek.getBody().get(1).y - snek.getBody().get(0).y;
+
+            if (dx > 1) dx = -1;
+            if (dx < -1) dx = 1;
+            if (dy > 1) dy = -1;
+            if (dy < -1) dy = 1;
+
             int rotateTail;
-            if (snek.getBody().get(1).getX() == snek.getBody().get(0).getX() && snek.getBody().get(1).getY() == snek.getBody().get(0).getY() - 1) {
+            if (dy == -1) {
                 rotateTail = 0;
-            } else if (snek.getBody().get(1).getX() == snek.getBody().get(0).getX() && snek.getBody().get(1).getY() == snek.getBody().get(0).getY() + 1) {
+            } else if (dy == 1) {
                 rotateTail = 180;
-            } else if (snek.getBody().get(1).getX() == snek.getBody().get(0).getX() - 1 && snek.getBody().get(1).getY() == snek.getBody().get(0).getY()) {
+            } else if (dx == -1) {
                 rotateTail = 270;
             } else {
                 rotateTail = 90;
             }
+
             snek.getImageViewTail().setRotate(rotateTail);
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);

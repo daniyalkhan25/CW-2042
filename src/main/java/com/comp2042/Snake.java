@@ -93,6 +93,14 @@ public class Snake {
         if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
             dead = true;
         }
+
+        if (dead) {
+            if (head.equals(body.get(body.size() - 1))){
+                body.remove(body.size() - 1);
+            } else {
+                body.remove(0);
+            }
+        }
     }
 
     public int getBodyDir(int bodyCount) {
