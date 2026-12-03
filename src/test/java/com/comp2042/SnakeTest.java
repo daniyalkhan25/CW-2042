@@ -63,4 +63,32 @@ class SnakeTest {
         moveLeft(snake, 6);
         assertTrue(snake.getDead());
     }
+
+        @Test
+    void bodyDoesNotGrowOnWallDeath() {
+        // Bug #21: the tick skips ateCoin() on death, so the body used to keep the extra square.
+        Obstacle obstacle = new Obstacle(SIZE, SIZE);
+        Snake snake = new Snake(SIZE, SIZE, false, obstacle);
+        moveLeft(snake, 5);
+        int sizeBefore = snake.getBody().size();
+
+        snake.move('L'); // hits the left wall
+        assertTrue(snake.getDead());
+        assertEquals(sizeBefore, snake.getBody().size(), "body should not grow when hitting a wall");
+    }
+
+    @Test
+    void bodyDoesNotGrowOnSelfHit() {
+        // Head starts at (5,5). Moving without ateCoin() grows the body, which makes a self-hit easy to set up.
+        Obstacle obstacle = new Obstacle(SIZE, SIZE);
+        Snake snake = new Snake(SIZE, SIZE, false, obstacle);
+        moveLeft(snake, 4);   // head (1,5)
+        snake.move('U');      // head (1,4)
+        snake.move('R');      // head (2,4)
+        int sizeBefore = snake.getBody().size();
+
+        snake.move('D');      // head (2,5) is part of the body
+        assertTrue(snake.getDead());
+        assertEquals(sizeBefore, snake.getBody().size(), "body should not grow when hitting itself");
+    }
 }
