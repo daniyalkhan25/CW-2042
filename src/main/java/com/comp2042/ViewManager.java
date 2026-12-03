@@ -1,12 +1,12 @@
 package com.comp2042;
 
+import java.io.IOException;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 public class ViewManager {
 
@@ -16,9 +16,6 @@ public class ViewManager {
     private Stage gameStage;
 
     private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
-
-    public ViewManager() {
-    }
 
     public void initalizeMainMenu() {
         try {
