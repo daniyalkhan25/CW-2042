@@ -24,7 +24,11 @@ public class Game {
         } else if (difficulty == 'H') {
             speed = 13;
             noBorder = false;
+        } else {
+            speed = 8.5;
+            noBorder = false;
         }
+
         this.powerUp = powerUp;
         width = x;
         height = y;
