@@ -41,7 +41,7 @@ public class MainMenuController {
 
         gameScene.setOnKeyPressed(controller::handle);
 
-        gameView.makeScene(gameScene, snek, coin);
+        gameView.makeScene(gameScene, snek, coin, obstacle);
         gamePane.getChildren().addAll(gameView.gridCanvas, gameView.gameOverLabel, gameView.gameWonLabel, gameView.scoreLabel);
         gamePane.setPadding(new Insets(20));
         gamePane.setAlignment(gameView.gameOverLabel, Pos.TOP_CENTER);
@@ -51,13 +51,5 @@ public class MainMenuController {
 
     public ViewManager getViewManager() {
         return viewManager;
-    }
-
-    public static int getxValue() {
-        return X_VALUE;
-    }
-
-    public static int getyValue() {
-        return Y_VALUE;
     }
 }

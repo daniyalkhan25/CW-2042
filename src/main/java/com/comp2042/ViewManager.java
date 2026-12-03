@@ -1,23 +1,26 @@
 package com.comp2042;
 
+import java.io.IOException;
+
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-
 public class ViewManager {
 
-    private Stage primaryStage = new Stage();
+    private final Stage primaryStage;
     private AnchorPane root;
 
     private Stage gameStage;
 
     private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
 
-    public ViewManager() {
+    public ViewManager (Stage primaryStage) {
+        this.primaryStage = primaryStage;
     }
 
     public void initalizeMainMenu() {
@@ -25,8 +28,9 @@ public class ViewManager {
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(Main.class.getResource("/resources/views/MainMenu.fxml"));
             root = loader.load();
-        } catch (IOException exception) {
-            exception.printStackTrace();
+        } catch (IOException | IllegalStateException exception) {
+            showLoadError(exception);
+            return;
         }
 
         Scene mainScene = new Scene(root);
@@ -36,6 +40,13 @@ public class ViewManager {
         primaryStage.getIcons().add(snakeLogo);
         primaryStage.setTitle("Snake Game");
         primaryStage.show();
+    }
+
+    private void showLoadError(Exception exception) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, "Could not load the main menu:\n" + exception.getMessage());
+        alert.setHeaderText("Snake Game failed to start");
+        alert.showAndWait();
+        Platform.exit();
     }
 
     public Stage getPrimaryStage() {
