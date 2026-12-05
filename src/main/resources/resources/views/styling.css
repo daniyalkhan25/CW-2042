@@ -55,12 +55,18 @@
 #gameOverLabel {
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 30;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 4, 0.6, 0, 0);
 }
 #gameWonLabel {
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 30;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 4, 0.6, 0, 0);
 }
 #scoreLabel {
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 20;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 4, 0.6, 0, 0);
 }

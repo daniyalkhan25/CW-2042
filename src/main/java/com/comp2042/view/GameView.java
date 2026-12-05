@@ -6,6 +6,7 @@ import com.comp2042.controller.GameController;
 import com.comp2042.model.Coin;
 import com.comp2042.model.Direction;
 import com.comp2042.model.Game;
+import com.comp2042.model.Level;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
 
@@ -99,8 +100,13 @@ public class GameView {
     }
 
     public void drawGrid(Coin coin, Snake snek, Obstacle obstacle) {
-        gc.setFill(game.getColor());
-        gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
+        Level.Theme theme = game.getLevel().getTheme();
+        double cell = game.getMultiplier() * fullScale;
+
+        drawBackground(theme, cell);
+        for (Point point : obstacle.getObstacles()) {
+            drawWall(theme, point.x * cell, point.y * cell, cell);
+        }
 
         gc.drawImage(coin.getImage(), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
 
@@ -111,12 +117,46 @@ public class GameView {
         }
 
         drawHead(snek);
+    }
 
-        gc.setFill(obstacle.getColor());
-        for (Point point : obstacle.getObstacles()) {
-            gc.fillRect(point.x * game.getMultiplier() * fullScale, point.y * game.getMultiplier() * fullScale, game.getMultiplier() * fullScale, game.getMultiplier() * fullScale);
+    private void drawBackground(Level.Theme theme, double cell) {
+        gc.setFill(theme.background());
+        gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
+
+        gc.setFill(theme.backgroundAlt());
+        for (int x = 0; x < game.getWidth(); x++) {
+            for (int y = 0; y < game.getHeight(); y++) {
+                if ((x + y) % 2 == 1) {
+                    gc.fillRect(x * cell, y * cell, cell, cell);
+                }
+            }
         }
     }
+
+    private void drawWall(Level.Theme theme, double x, double y, double cell) {
+        double edge = cell / 8;
+        gc.setFill(theme.wall());
+        gc.fillRect(x, y, cell, cell);
+
+        if (theme.style() == Level.WallStyle.WATER) {
+            gc.setStroke(theme.wallLight());
+            gc.setLineWidth(edge);
+            gc.beginPath();
+            gc.moveTo(x + cell * 0.15, y + cell * 0.5);
+            gc.quadraticCurveTo(x + cell * 0.325, y + cell * 0.3, x + cell * 0.5, y + cell * 0.5);
+            gc.quadraticCurveTo(x + cell * 0.675, y + cell * 0.7, x + cell * 0.85, y + cell * 0.5);
+            gc.stroke();
+        } else {
+            gc.setFill(theme.wallLight());
+            gc.fillRect(x, y, cell, edge);
+            gc.fillRect(x, y, edge, cell);
+            gc.setFill(theme.wallDark());
+            gc.fillRect(x, y + cell - edge, cell, edge);
+            gc.fillRect(x + cell - edge, y, edge, cell);
+        }
+    }
+
+    
 
     private void drawHead(Snake snek) {
         snek.getImageViewHead().setRotate(snek.getSnakeDir());
