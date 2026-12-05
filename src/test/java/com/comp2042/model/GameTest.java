@@ -1,4 +1,4 @@
-package com.comp2042;
+package com.comp2042.model;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

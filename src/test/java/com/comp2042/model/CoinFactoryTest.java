@@ -1,11 +1,11 @@
-package com.comp2042;
+package com.comp2042.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import com.comp2042.CoinFactory.CoinType;
+import com.comp2042.model.CoinFactory.CoinType;
 
 /** Tests for which coin the factory picks and builds. */
 class CoinFactoryTest {

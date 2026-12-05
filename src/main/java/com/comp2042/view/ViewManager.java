@@ -1,6 +1,8 @@
-package com.comp2042;
+package com.comp2042.view;
 
 import java.io.IOException;
+
+import com.comp2042.Main;
 
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
