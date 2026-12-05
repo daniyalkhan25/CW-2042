@@ -21,14 +21,14 @@ public class GameController {
     private final AudioClip coinSound = new AudioClip(getClass().getResource("/resources/views/res/coinSound.wav").toExternalForm());
     private Obstacle obstacle;
 
-    public static KeyCode key = KeyCode.LEFT;
-    public static KeyCode lastKey = KeyCode.LEFT;
-    private final KeyQueue keyQueue = new KeyQueue(KeyCode.LEFT);
+    public static Direction key = Direction.LEFT;
+    public static Direction lastKey = Direction.LEFT;
+    private final KeyQueue keyQueue = new KeyQueue(Direction.LEFT);
 
 
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
-        key = KeyCode.LEFT;
-        lastKey = KeyCode.LEFT;
+        key = Direction.LEFT;
+        lastKey = Direction.LEFT;
         this.snek = snek;
         this.coin = coin;
         this.gameView = gameView;
@@ -54,22 +54,14 @@ public class GameController {
             return;
         } else {
 
-            KeyCode next = keyQueue.next();
+            Direction next = keyQueue.next();
             if (next != key){
                 lastKey = key;
                 key = next;
                 gameView.turnDir(snek);
             }
 
-            if (key.equals(KeyCode.LEFT)) {
-                snek.move('L');
-            } else if (key.equals(KeyCode.RIGHT)) {
-                snek.move('R');
-            } else if (key.equals(KeyCode.UP)) {
-                snek.move('U');
-            } else if (key.equals(KeyCode.DOWN)) {
-                snek.move('D');
-            }
+            snek.move(key);
 
             if (!snek.getDead() && snek.ateCoin(coin)) {
                 powerCoin();
@@ -97,7 +89,7 @@ public class GameController {
     public void handle(KeyEvent event) {
         if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) animation.play();
 
-        keyQueue.add(event.getCode());
+        keyQueue.add(Direction.fromKey(event.getCode()));
 
         if (event.getCode().equals(KeyCode.P)) {
             if (animation.getStatus() == Animation.Status.RUNNING){
@@ -159,9 +151,9 @@ public class GameController {
 
 
         animation.setRate(game.getSpeed());
-        key = KeyCode.LEFT;
-        lastKey = KeyCode.LEFT;
-        keyQueue.reset(KeyCode.LEFT);
+        key = Direction.LEFT;
+        lastKey = Direction.LEFT;
+        keyQueue.reset(Direction.LEFT);
         gameView.clearTurns();
         game.resetScore();
         obstacle.reset();
