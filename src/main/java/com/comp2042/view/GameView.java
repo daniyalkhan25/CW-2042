@@ -70,6 +70,7 @@ public class GameView {
         scoreLabel.setId("scoreLabel");
         scoreLabel.getStylesheets().add(css);
         scoreLabel.setVisible(true);
+        updateScoreLabel();
     }
 
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snek, Coin coin) {
@@ -208,7 +209,8 @@ public class GameView {
     }
 
     public void updateScoreLabel() {
-        scoreLabel.setText("Score: " + game.getScorePoints());
+        scoreLabel.setText("Level " + game.getLevelNumber() + " " + game.getLevel().getName() + "   Score: " + game.getScorePoints());
     }
+
 
 }

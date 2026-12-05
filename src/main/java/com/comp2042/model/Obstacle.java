@@ -2,9 +2,11 @@ package com.comp2042.model;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import javafx.scene.paint.Color;
+
 
 public class Obstacle {
     private Color color = Color.BLACK;
@@ -43,4 +45,10 @@ public class Obstacle {
     public void reset() {
         obstacles.clear();
     }
+
+    /** Adds a level's walls to the obstacles. */
+    public void addAll(List<Point> points) {
+        obstacles.addAll(points);
+    }
 }
+
