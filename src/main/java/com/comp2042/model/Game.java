@@ -1,9 +1,10 @@
 package com.comp2042.model;
 
+import java.util.List;
+
 import javafx.scene.paint.Color;
 
 public class Game {
-    private Color color = Color.web("feffe4");
     private int width;
     private int height;
     private int score;
@@ -13,6 +14,8 @@ public class Game {
     private double speed;
     private boolean powerUp;
     private boolean noBorder;
+    private final List<Level> levels;
+    private int levelIndex = 0;
 
     public Game(int x, int y, boolean powerUp, char difficulty) {
         if (difficulty == 'E') {
@@ -38,10 +41,11 @@ public class Game {
         } else {
             multiplier = 20;
         }
+        levels = Level.createLevels(x, y);
     }
 
     public boolean gameWon() {
-        return score == maxScore;
+        return score == maxScore || (levelComplete() && !hasNextLevel());
     }
 
     public void incScore() {
@@ -64,10 +68,11 @@ public class Game {
         score = 0;
         scorePoints = 0;
         maxScore = width * height - 2;
+        levelIndex = 0;
     }
 
     public Color getColor() {
-        return color;
+        return getLevel().getTheme().background();
     }
 
     public double getMultiplier() {
@@ -87,10 +92,28 @@ public class Game {
     }
 
     public double getSpeed() {
-        return speed;
+        return speed + getLevel().getSpeedBonus();
     }
 
     public boolean isNoBorder() {
         return noBorder;
+    }
+    public Level getLevel() {
+        return levels.get(levelIndex);
+    }
+    public int getLevelNumber() {
+        return levelIndex + 1;
+    }
+    public boolean hasNextLevel() {
+        return levelIndex < levels.size() - 1;
+    }
+    public boolean levelComplete() {
+        return score >= getLevel().getTarget();
+    }
+
+    public void nextLevel() {
+        levelIndex++;
+        score = 0;
+        maxScore = width * height - 2;
     }
 }
