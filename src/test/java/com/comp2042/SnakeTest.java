@@ -1,10 +1,11 @@
 package com.comp2042;
 
-import java.awt.Point;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.awt.Point;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +22,7 @@ class SnakeTest {
     /** Moves the snake left the given number of times. */
     private void moveLeft(Snake snake, int times) {
         for (int i = 0; i < times; i++) {
-            snake.move('L');
+            snake.move(Direction.LEFT);
         }
     }
 
@@ -72,7 +73,7 @@ class SnakeTest {
         moveLeft(snake, 5);
         int sizeBefore = snake.getBody().size();
 
-        snake.move('L'); // hits the left wall
+        snake.move(Direction.LEFT); // hits the left wall
         assertTrue(snake.getDead());
         assertEquals(sizeBefore, snake.getBody().size(), "body should not grow when hitting a wall");
     }
@@ -83,11 +84,11 @@ class SnakeTest {
         Obstacle obstacle = new Obstacle(SIZE, SIZE);
         Snake snake = new Snake(SIZE, SIZE, false, obstacle);
         moveLeft(snake, 4);   // head (1,5)
-        snake.move('U');      // head (1,4)
-        snake.move('R');      // head (2,4)
+        snake.move(Direction.UP);      // head (1,4)
+        snake.move(Direction.RIGHT);      // head (2,4)
         int sizeBefore = snake.getBody().size();
 
-        snake.move('D');      // head (2,5) is part of the body
+        snake.move(Direction.DOWN);      // head (2,5) is part of the body
         assertTrue(snake.getDead());
         assertEquals(sizeBefore, snake.getBody().size(), "body should not grow when hitting itself");
     }

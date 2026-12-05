@@ -61,15 +61,7 @@ public class GameController {
                 gameView.turnDir(snek);
             }
 
-            if (key.equals(KeyCode.LEFT)) {
-                snek.move('L');
-            } else if (key.equals(KeyCode.RIGHT)) {
-                snek.move('R');
-            } else if (key.equals(KeyCode.UP)) {
-                snek.move('U');
-            } else if (key.equals(KeyCode.DOWN)) {
-                snek.move('D');
-            }
+            snek.move(Direction.fromKey(key));
 
             if (!snek.getDead() && snek.ateCoin(coin)) {
                 powerCoin();
