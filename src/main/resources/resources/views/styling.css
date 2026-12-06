@@ -85,3 +85,49 @@
     -fx-font-size: 64;
     -fx-text-fill: #a6e36b;
 }
+.menuBtn {
+    -fx-font-family: "SF Pixelate";
+    -fx-font-size: 18;
+    -fx-text-fill: white;
+    -fx-background-image: null;
+    -fx-background-color: #285221, #3f7d32;
+    -fx-background-insets: 0, 3;
+    -fx-background-radius: 4, 2;
+}
+.menuBtn:hover {
+    -fx-background-color: #285221, #4f8f3a;
+}
+.menuBtn:pressed {
+    -fx-background-image: null;
+    -fx-background-color: #285221, #2c5520;
+}
+
+.optionRow {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-border-color: #4f8f3a;
+    -fx-border-width: 2;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4 10 4 10;
+}
+.optionName, .optionValue {
+    -fx-font-family: "SF Pixelate";
+    -fx-font-size: 14;
+    -fx-text-fill: #dff5c8;
+}
+.arrowBtn {
+    -fx-font-family: "SF Pixelate";
+    -fx-font-size: 14;
+    -fx-text-fill: white;
+    -fx-background-image: null;
+    -fx-background-color: #3f7d32;
+    -fx-background-radius: 3;
+    -fx-padding: 2 8 2 8;
+}
+.arrowBtn:hover {
+    -fx-background-color: #4f8f3a;
+}
+.arrowBtn:pressed {
+    -fx-background-image: null;
+    -fx-background-color: #2c5520;
+}
