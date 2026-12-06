@@ -70,3 +70,11 @@
     -fx-text-fill: white;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 4, 0.6, 0, 0);
 }
+
+#levelLabel {
+    -fx-font-family: "SF Pixelate";
+    -fx-font-size: 40;
+    -fx-text-fill: white;
+    -fx-text-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 6, 0.6, 0, 0);
+}

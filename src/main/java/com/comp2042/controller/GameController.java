@@ -108,7 +108,10 @@ public class GameController {
     }));
 
     public void handle(KeyEvent event) {
-        if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) animation.play();
+        if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) {
+            animation.play();
+            gameView.hideLevelBanner();
+        }
 
         keyQueue.add(Direction.fromKey(event.getCode()));
 
@@ -187,6 +190,7 @@ public class GameController {
         gameView.gameWon();
         gameView.gameOver(snek);
         gameView.updateScoreLabel();
+        gameView.showLevelBanner();
         gameView.drawGrid(coin, snek, obstacle);
     }
 

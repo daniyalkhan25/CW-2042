@@ -28,6 +28,7 @@ public class GameView {
     public Label gameOverLabel;
     public Label gameWonLabel;
     public Label scoreLabel;
+    public Label levelLabel;
     private boolean gameOverVis = false;
     private boolean gameWonVis = false;
 
@@ -72,6 +73,11 @@ public class GameView {
         scoreLabel.getStylesheets().add(css);
         scoreLabel.setVisible(true);
         updateScoreLabel();
+        
+        levelLabel = new Label();
+        levelLabel.setId("levelLabel");
+        levelLabel.getStylesheets().add(css);
+        showLevelBanner();
     }
 
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snek, Coin coin) {
@@ -252,5 +258,13 @@ public class GameView {
         scoreLabel.setText("Level " + game.getLevelNumber() + " " + game.getLevel().getName() + "   Score: " + game.getScorePoints());
     }
 
+    public void showLevelBanner() {
+        levelLabel.setText("LEVEL " + game.getLevelNumber() + "\n" + game.getLevel().getName().toUpperCase());
+        levelLabel.setVisible(true);
+    }
+
+    public void hideLevelBanner() {
+        levelLabel.setVisible(false);
+    }
 
 }
