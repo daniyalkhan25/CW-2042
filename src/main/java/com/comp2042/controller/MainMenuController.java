@@ -130,9 +130,9 @@ public class MainMenuController {
         gameView.makeScene(gameScene, snek, coin, obstacle);
         gamePane.getChildren().addAll(gameView.gridCanvas, gameView.gameOverLabel, gameView.gameWonLabel, gameView.scoreLabel, gameView.levelLabel, gameView.comboLabel);
         gamePane.setPadding(new Insets(20));
-        gamePane.setAlignment(gameView.gameOverLabel, Pos.CENTER);
-        gamePane.setAlignment(gameView.gameWonLabel, Pos.CENTER);
-        gamePane.setAlignment(gameView.scoreLabel, Pos.TOP_LEFT);
+        StackPane.setAlignment(gameView.gameOverLabel, Pos.CENTER);
+        StackPane.setAlignment(gameView.gameWonLabel, Pos.CENTER);
+        StackPane.setAlignment(gameView.scoreLabel, Pos.TOP_LEFT);
 
     }
 

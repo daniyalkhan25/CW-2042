@@ -48,7 +48,7 @@ public class GameView {
         clearTurns();
     }
 
-    public void clearTurns() {
+    public final void clearTurns() {
         turnArray = new int[game.getWidth()][game.getHeight()];
     }
 
