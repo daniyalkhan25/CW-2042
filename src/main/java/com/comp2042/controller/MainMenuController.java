@@ -4,13 +4,17 @@ import com.comp2042.Main;
 import com.comp2042.model.Coin;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
+import com.comp2042.model.Skin;
 import com.comp2042.model.Snake;
 import com.comp2042.view.GameView;
+import com.comp2042.view.MenuView;
 import com.comp2042.view.ViewManager;
 
+import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
@@ -25,6 +29,20 @@ public class MainMenuController {
 
     private ViewManager viewManager = Main.getViewManager();
 
+    @FXML
+    private AnchorPane menuRoot;
+
+    private final MenuView menuView = new MenuView();
+    private Skin skin = Skin.CLASSIC;
+
+    /** Called by JavaFX after the menu loads: adds the background, title and snake preview. */
+    @FXML
+    public void initialize() {
+        menuView.decorate(menuRoot);
+        menuView.showSkin(skin);
+    }
+
+
     public void handleStart() {
         viewManager.initGameStage();
 
@@ -37,6 +55,7 @@ public class MainMenuController {
 
     private void launchSnake(Stage gameStage) {
         Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, DIFFICULTY);
+        game.setSkin(skin);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         obstacle.addAll(game.getLevel().getWalls());
         game.decMaxScore(game.getLevel().getWalls().size());

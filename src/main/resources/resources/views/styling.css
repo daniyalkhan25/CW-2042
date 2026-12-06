@@ -79,3 +79,9 @@
     -fx-text-alignment: center;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 6, 0.6, 0, 0);
 }
+
+#menuTitle {
+    -fx-font-family: "SF Pixelate";
+    -fx-font-size: 64;
+    -fx-text-fill: #a6e36b;
+}
