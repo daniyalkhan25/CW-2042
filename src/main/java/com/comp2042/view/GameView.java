@@ -10,6 +10,7 @@ import com.comp2042.model.Level;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
 
+import javafx.animation.PauseTransition;
 import javafx.scene.Scene;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.canvas.Canvas;
@@ -19,6 +20,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class GameView {
 
@@ -29,6 +31,8 @@ public class GameView {
     public Label gameWonLabel;
     public Label scoreLabel;
     public Label levelLabel;
+    public Label comboLabel;
+    private final PauseTransition comboTimer = new PauseTransition(Duration.seconds(1));
     private boolean gameOverVis = false;
     private boolean gameWonVis = false;
 
@@ -77,6 +81,11 @@ public class GameView {
         levelLabel = new Label();
         levelLabel.setId("levelLabel");
         levelLabel.getStylesheets().add(css);
+        comboLabel = new Label();
+        comboLabel.setId("comboLabel");
+        comboLabel.getStylesheets().add(css);
+        comboLabel.setVisible(false);
+        comboTimer.setOnFinished(e -> comboLabel.setVisible(false));
         showLevelBanner();
     }
 
@@ -315,6 +324,9 @@ public class GameView {
         if (game.getDoublePoints().isActive()) {
             text += "   x2 (" + game.getDoublePoints().getMovesLeft() + ")";
         }
+        if (game.getCombo().isActive()) {
+            text += "   Combo x" + game.getCombo().getMultiplier() + " (" + game.getCombo().getMovesLeft() + ")";
+        }
         scoreLabel.setText(text);
     }
 
@@ -326,6 +338,11 @@ public class GameView {
 
     public void hideLevelBanner() {
         levelLabel.setVisible(false);
+    }
+    public void showComboPop(int multiplier) {
+        comboLabel.setText("COMBO x" + multiplier + "!");
+        comboLabel.setVisible(true);
+        comboTimer.playFromStart();
     }
 
 }

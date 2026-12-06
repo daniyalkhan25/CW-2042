@@ -17,6 +17,7 @@ public class Game {
     private final List<Level> levels;
     private int levelIndex = 0;
     private final DoublePoints doublePoints = new DoublePoints();
+    private final Combo combo = new Combo();
     private Skin skin = Skin.CLASSIC;
 
 
@@ -73,6 +74,7 @@ public class Game {
         maxScore = width * height - 2;
         levelIndex = 0;
         doublePoints.reset();
+        combo.reset();
     }
 
     public Color getColor() {
@@ -84,7 +86,7 @@ public class Game {
     }
 
     public void addPoints(int n) {
-        scorePoints += n * doublePoints.getMultiplier();
+        scorePoints += n * doublePoints.getMultiplier() * combo.getMultiplier();
     }
 
     public int getScorePoints() {
@@ -120,11 +122,16 @@ public class Game {
         score = 0;
         maxScore = width * height - 2;
         doublePoints.reset();
+        combo.reset();
     }
 
     public DoublePoints getDoublePoints() {
         return doublePoints;
     }
+    public Combo getCombo() {
+        return combo;
+    }
+
     public Skin getSkin() {
         return skin;
     }

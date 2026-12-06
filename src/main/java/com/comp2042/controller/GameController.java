@@ -84,8 +84,12 @@ public class GameController {
                 wallHitSound.play();
             }
             game.getDoublePoints().tick();
+            game.getCombo().tick();
 
             if (!snek.getDead() && snek.ateCoin(coin)) {
+                if (game.getCombo().hit()) {
+                    gameView.showComboPop(game.getCombo().getMultiplier());
+                }
                 powerCoin();
                 game.incScore();
                 if (game.gameWon()) {
