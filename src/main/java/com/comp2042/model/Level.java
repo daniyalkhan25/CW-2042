@@ -94,7 +94,7 @@ public class Level {
         beach.addAll(block(left, height / 4, 2));
         beach.addAll(block(right - 1, midY - 3, 2));
         levels.add(new Level("Beach", 10, 1.5, new ArrayList<>(beach), new Theme(
-                Color.web("2a3442"), Color.web("2e3948"),
+                Color.web("5a4d3a"), Color.web("605240"),
                 Color.web("2f8fd0"), Color.web("9fdcff"), Color.web("1c5f94"), WallStyle.WATER)));
 
         // Desert: six rock pillars to weave between.
@@ -104,8 +104,8 @@ public class Level {
             desert.addAll(block(x, bottom - 1, 2));
         }
         levels.add(new Level("Desert", 12, 3, new ArrayList<>(desert), new Theme(
-                Color.web("3a2c24"), Color.web("403128"),
-                Color.web("b07a45"), Color.web("e0a868"), Color.web("6b4422"), WallStyle.BLOCK)));
+                Color.web("3b221c"), Color.web("41261f"),
+                Color.web("c0603a"), Color.web("ec9a6a"), Color.web("6e2f1a"), WallStyle.BLOCK)));
 
         // Ice: a walled frame with a gap in the middle of each side.
         Set<Point> ice = new LinkedHashSet<>();
