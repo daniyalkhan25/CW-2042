@@ -41,6 +41,7 @@ public class MainMenuController {
         obstacle.addAll(game.getLevel().getWalls());
         game.decMaxScore(game.getLevel().getWalls().size());
         Snake snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
+        snek.setSkin(game.getSkin());
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
 
         GameView gameView = new GameView(game);

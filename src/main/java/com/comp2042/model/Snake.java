@@ -3,6 +3,7 @@ package com.comp2042.model;
 import java.awt.Point;
 import java.util.ArrayList;
 
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -124,5 +125,14 @@ public class Snake {
 
     public ImageView getImageViewTail() {
         return imageTail;
+    }
+
+    /** Recolours all four snake sprites with the given skin. */
+    public void setSkin(Skin skin) {
+        ColorAdjust effect = skin.toEffect();
+        imageHead.setEffect(effect);
+        imageBody.setEffect(effect);
+        imageTurn.setEffect(effect);
+        imageTail.setEffect(effect);
     }
 }

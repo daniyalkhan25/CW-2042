@@ -47,4 +47,17 @@ class SkinTest {
             assertFalse(skin.getDisplayName().isBlank());
         }
     }
+
+    @Test
+    void snakeUsesTheSkinColours() {
+        Snake snake = new Snake(10, 10, false, new Obstacle(10, 10));
+        snake.setSkin(Skin.LAVA);
+        ColorAdjust effect = (ColorAdjust) snake.getImageViewHead().getEffect();
+        assertEquals(Skin.LAVA.toEffect().getHue(), effect.getHue());
+    }
+
+    @Test
+    void gameStartsWithClassicSkin() {
+        assertEquals(Skin.CLASSIC, new Game(20, 20, true, 'N').getSkin());
+    }
 }
