@@ -1,5 +1,7 @@
 package com.comp2042.controller;
 
+import java.awt.Point;
+import java.util.List;
 import java.util.Random;
 
 import com.comp2042.model.BlueCoin;
@@ -87,6 +89,11 @@ public class GameController {
                     stopAnimation();
                     return;
                 }
+                if (game.levelComplete() && game.hasNextLevel()) {
+                    game.nextLevel();
+                    startLevel();
+                    return;
+                }
                 newCoin();
             }
 
@@ -101,7 +108,10 @@ public class GameController {
     }));
 
     public void handle(KeyEvent event) {
-        if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) animation.play();
+        if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) {
+            animation.play();
+            gameView.hideLevelBanner();
+        }
 
         keyQueue.add(Direction.fromKey(event.getCode()));
 
@@ -118,7 +128,7 @@ public class GameController {
 
         if (event.getCode().equals(KeyCode.TAB)) {
             reset();
-            gameView.scoreLabel.setText("Score: " + game.getScorePoints());
+            gameView.updateScoreLabel();
         }
 
         if (event.getCode().equals(KeyCode.PLUS) || event.getCode().equals(KeyCode.EQUALS)) {
@@ -156,26 +166,31 @@ public class GameController {
     }
 
     private void reset() {
-
         animation.jumpTo(Duration.ZERO);
+        game.resetScore();
+        startLevel();
+    }
+
+    private void startLevel() {
         animation.stop();
-
+        obstacle.reset();
         snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
-        coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
 
+        List<Point> walls = game.getLevel().getWalls();
+        obstacle.addAll(walls);
+        game.decMaxScore(walls.size());
+        coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
 
         animation.setRate(game.getSpeed());
         key = Direction.LEFT;
         lastKey = Direction.LEFT;
         keyQueue.reset(Direction.LEFT);
         gameView.clearTurns();
-        game.resetScore();
-        obstacle.reset();
 
         gameView.gameWon();
         gameView.gameOver(snek);
         gameView.updateScoreLabel();
-
+        gameView.showLevelBanner();
         gameView.drawGrid(coin, snek, obstacle);
     }
 
