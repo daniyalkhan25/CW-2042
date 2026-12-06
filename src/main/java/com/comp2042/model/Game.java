@@ -4,6 +4,10 @@ import java.util.List;
 
 import javafx.scene.paint.Color;
 
+/**
+ * Holds the state of one game: board size, difficulty, score, current level
+ * and the active bonuses (double points and combo).
+ */
 public class Game {
     private int width;
     private int height;
@@ -20,7 +24,14 @@ public class Game {
     private final Combo combo = new Combo();
     private Skin skin = Skin.CLASSIC;
 
-
+    /**
+     * Creates a game and builds its levels.
+     *
+     * @param x          board width in cells
+     * @param y          board height in cells
+     * @param powerUp    true if special coins can appear
+     * @param difficulty 'E', 'N' or 'H'; anything else falls back to normal
+     */
     public Game(int x, int y, boolean powerUp, char difficulty) {
         if (difficulty == 'E') {
             speed = 6.5;
@@ -48,6 +59,7 @@ public class Game {
         levels = Level.createLevels(x, y);
     }
 
+    /** @return true if the board is full or the last level's target is reached */
     public boolean gameWon() {
         return score == maxScore || (levelComplete() && !hasNextLevel());
     }
@@ -56,6 +68,7 @@ public class Game {
         score++;
     }
 
+    /** Lowers the highest possible score when walls or obstacles block cells. */
     public void decMaxScore(int num) {
         this.maxScore -= num;
     }
@@ -68,6 +81,7 @@ public class Game {
         return height;
     }
 
+    /** Restarts the game from level 1 with no score and no bonuses. */
     public void resetScore() {
         score = 0;
         scorePoints = 0;
@@ -81,10 +95,16 @@ public class Game {
         return getLevel().getTheme().background();
     }
 
+    /** @return the size of one cell in pixels */
     public double getMultiplier() {
         return multiplier;
     }
 
+     /**
+     * Adds a coin's points, multiplied by double points and the combo (up to x8).
+     *
+     * @param n the coin's base points
+     */
     public void addPoints(int n) {
         scorePoints += n * doublePoints.getMultiplier() * combo.getMultiplier();
     }
@@ -97,10 +117,12 @@ public class Game {
         return powerUp;
     }
 
+    /** @return moves per second: difficulty speed plus the level's bonus */
     public double getSpeed() {
         return speed + getLevel().getSpeedBonus();
     }
 
+    /** @return true if the snake wraps around the edges (easy mode) */
     public boolean isNoBorder() {
         return noBorder;
     }
@@ -117,6 +139,7 @@ public class Game {
         return score >= getLevel().getTarget();
     }
 
+    /** Moves to the next level; points are kept, coin count and bonuses reset. */
     public void nextLevel() {
         levelIndex++;
         score = 0;

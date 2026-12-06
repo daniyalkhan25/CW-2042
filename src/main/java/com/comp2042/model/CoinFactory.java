@@ -2,14 +2,25 @@ package com.comp2042.model;
 
 import java.util.Random;
 
+/**
+ * Factory pattern: picks which kind of coin to spawn next and creates it,
+ * so the controller never needs to know about the coin subclasses.
+ */
 public class CoinFactory {
 
+    /** Every kind of coin the factory can make. */
     public enum CoinType { NORMAL, GOLD, RAINBOW, BLUE, SILVER, DOUBLE }
 
     private static final int ROLL_RANGE = 12;
 
     private final Random rnd = new Random();
 
+    /**
+     * Creates the next coin. With power-ups off it is always a normal coin.
+     *
+     * @param powerUps true if special coins are allowed
+     * @return the new coin, already placed on a free cell
+     */
     public Coin create(int width, int height, Snake snek, Obstacle obstacle, boolean powerUps) {
         boolean hasObstacles = !obstacle.getObstacles().isEmpty();
         CoinType type = typeForRoll(rnd.nextInt(ROLL_RANGE), powerUps, hasObstacles);

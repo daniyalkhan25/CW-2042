@@ -27,6 +27,10 @@ import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+/**
+ * Runs the game loop: moves the snake on a timer, handles coins, bonuses,
+ * level-ups, sounds and key presses, and tells the view what to draw.
+ */
 public class GameController {
     private Snake snek;
     private Coin coin;
@@ -37,13 +41,14 @@ public class GameController {
         private final AudioClip wallHitSound = new AudioClip(getClass().getResource("/resources/views/res/wallHit.wav").toExternalForm());
     private Obstacle obstacle;
 
+    /** The direction the snake is moving now; lastKey is the one before (used to draw corners). */
     public static Direction key = Direction.LEFT;
     public static Direction lastKey = Direction.LEFT;
     private final KeyQueue keyQueue = new KeyQueue(Direction.LEFT);
     private final CoinFactory coinFactory = new CoinFactory();
 
 
-
+    /** Sets up the game loop for a new game; the snake starts facing left. */
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
         key = Direction.LEFT;
         lastKey = Direction.LEFT;
@@ -117,6 +122,7 @@ public class GameController {
         }
     }));
 
+    /** Handles keys: arrows to move, P to pause, Tab to restart, + / - for fullscreen, Esc to leave fullscreen or return to the menu. */
     public void handle(KeyEvent event) {
         if (event.getCode().isArrowKey() && !snek.getDead() && !game.gameWon()) {
             animation.play();

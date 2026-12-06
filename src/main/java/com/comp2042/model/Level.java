@@ -34,6 +34,13 @@ public class Level {
     private final List<Point> walls;
     private final Theme theme;
 
+    /**
+     * @param name       shown in the HUD and level banner
+     * @param target     coins needed to finish the level
+     * @param speedBonus extra moves per second on top of the difficulty speed
+     * @param walls      cells the snake can't enter
+     * @param theme      colours and decorations
+     */
     public Level(String name, int target, double speedBonus, List<Point> walls, Theme theme) {
         this.name = name;
         this.target = target;
@@ -51,6 +58,7 @@ public class Level {
         return target;
     }
 
+    /** @return extra moves per second on this level */
     public double getSpeedBonus() {
         return speedBonus;
     }

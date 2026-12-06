@@ -21,6 +21,10 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 
+/**
+ * Controls the main menu: the skin, difficulty and power-up options,
+ * and the Start and Quit buttons. Start builds the game screen.
+ */
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
@@ -55,36 +59,42 @@ public class MainMenuController {
         showOptions();
     }
 
+    /** Shows the previous snake skin. */
     @FXML
     public void handleSkinPrevious() {
         skin = skin.previous();
         showOptions();
     }
 
+    /** Shows the next snake skin. */
     @FXML
     public void handleSkinNext() {
         skin = skin.next();
         showOptions();
     }
 
+    /** Switches to the easier difficulty, wrapping round from Easy to Hard. */
     @FXML
     public void handleDifficultyPrevious() {
         difficultyIndex = (difficultyIndex + DIFFICULTIES.length - 1) % DIFFICULTIES.length;
         showOptions();
     }
 
+    /** Switches to the harder difficulty, wrapping round from Hard to Easy. */
     @FXML
     public void handleDifficultyNext() {
         difficultyIndex = (difficultyIndex + 1) % DIFFICULTIES.length;
         showOptions();
     }
 
+    /** Turns special coins on or off. */
     @FXML
     public void handlePowerUpToggle() {
         powerUps = !powerUps;
         showOptions();
     }
 
+    /** Closes the game. */ 
     @FXML
     public void handleQuit() {
         Platform.exit();
@@ -99,6 +109,7 @@ public class MainMenuController {
     }
 
 
+    /** Starts a new game with the chosen skin, difficulty and power-up setting. */
     public void handleStart() {
         viewManager.initGameStage();
 
