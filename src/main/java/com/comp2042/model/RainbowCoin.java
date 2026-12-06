@@ -15,7 +15,7 @@ public class RainbowCoin extends Coin {
     }
 
     public double getSpeedBonus() {
-        double speedBonus = 5;
+        double speedBonus = 3;
         return speedBonus;
     }
 

@@ -4,11 +4,10 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.Random;
+import java.util.Set;
 
-
-import javafx.scene.paint.Color;
+import javafx.scene.paint.Color; 
 
 /**
  * One level of the game: its walls, speed, coin target and colour theme.
@@ -121,7 +120,7 @@ public class Level {
         }
         beach.addAll(block(left, height / 4, 2));
         beach.addAll(block(right - 1, midY - 3, 2));
-        levels.add(new Level("Beach", 10, 1.5, new ArrayList<>(beach), new Theme(
+        levels.add(new Level("Beach", 10, 1, new ArrayList<>(beach), new Theme(
                 Color.web("5a4d3a"), Color.web("605240"),
                 Color.web("2f8fd0"), Color.web("9fdcff"), Color.web("1c5f94"), WallStyle.WATER, Decor.STARFISH)));
 
@@ -131,7 +130,7 @@ public class Level {
             desert.addAll(block(x, top, 2));
             desert.addAll(block(x, bottom - 1, 2));
         }
-        levels.add(new Level("Desert", 12, 3, new ArrayList<>(desert), new Theme(
+        levels.add(new Level("Desert", 12, 2, new ArrayList<>(desert), new Theme(
                 Color.web("3b221c"), Color.web("41261f"),
                 Color.web("c0603a"), Color.web("ec9a6a"), Color.web("6e2f1a"), WallStyle.BLOCK, Decor.CACTUS)));
 
@@ -149,7 +148,7 @@ public class Level {
                 ice.add(new Point(right, y));
             }
         }
-        levels.add(new Level("Ice", 15, 4.5, new ArrayList<>(ice), new Theme(
+        levels.add(new Level("Ice", 15, 3, new ArrayList<>(ice), new Theme(
                 Color.web("1e1a33"), Color.web("231e3b"),
                 Color.web("7fe0e6"), Color.web("dcfbff"), Color.web("3f9aa6"), WallStyle.BLOCK, Decor.SNOWFLAKE)));
 
