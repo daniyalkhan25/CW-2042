@@ -4,26 +4,100 @@ import com.comp2042.Main;
 import com.comp2042.model.Coin;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
+import com.comp2042.model.Skin;
 import com.comp2042.model.Snake;
 import com.comp2042.view.GameView;
+import com.comp2042.view.MenuView;
 import com.comp2042.view.ViewManager;
 
+import javafx.application.Platform;
+import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+
 
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
-    private static final boolean POWER_UP = true;
-    private static final char DIFFICULTY = 'N';
 
     private Scene gameScene;
 
     private ViewManager viewManager = Main.getViewManager();
+
+    @FXML
+    private AnchorPane menuRoot;
+
+    private final MenuView menuView = new MenuView();
+    private Skin skin = Skin.CLASSIC;
+
+    private static final char[] DIFFICULTIES = {'E', 'N', 'H'};
+    private static final String[] DIFFICULTY_NAMES = {"Easy", "Normal", "Hard"};
+    private int difficultyIndex = 1;
+    private boolean powerUps = true;
+
+    @FXML
+    private Label skinValue;
+    @FXML
+    private Label difficultyValue;
+    @FXML
+    private Label powerUpValue;
+
+    /** Called by JavaFX after the menu loads: adds the background, title and snake preview. */
+    @FXML
+    public void initialize() {
+        menuView.decorate(menuRoot);
+        showOptions();
+    }
+
+    @FXML
+    public void handleSkinPrevious() {
+        skin = skin.previous();
+        showOptions();
+    }
+
+    @FXML
+    public void handleSkinNext() {
+        skin = skin.next();
+        showOptions();
+    }
+
+    @FXML
+    public void handleDifficultyPrevious() {
+        difficultyIndex = (difficultyIndex + DIFFICULTIES.length - 1) % DIFFICULTIES.length;
+        showOptions();
+    }
+
+    @FXML
+    public void handleDifficultyNext() {
+        difficultyIndex = (difficultyIndex + 1) % DIFFICULTIES.length;
+        showOptions();
+    }
+
+    @FXML
+    public void handlePowerUpToggle() {
+        powerUps = !powerUps;
+        showOptions();
+    }
+
+    @FXML
+    public void handleQuit() {
+        Platform.exit();
+    }
+
+    /** Updates the option labels and the snake preview to match the current choices. */
+    private void showOptions() {
+        skinValue.setText(skin.getDisplayName());
+        difficultyValue.setText(DIFFICULTY_NAMES[difficultyIndex]);
+        powerUpValue.setText(powerUps ? "On" : "Off");
+        menuView.showSkin(skin);
+    }
+
 
     public void handleStart() {
         viewManager.initGameStage();
@@ -36,11 +110,13 @@ public class MainMenuController {
     }
 
     private void launchSnake(Stage gameStage) {
-        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, DIFFICULTY);
+        Game game = new Game(X_VALUE, Y_VALUE, powerUps, DIFFICULTIES[difficultyIndex]);
+        game.setSkin(skin);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         obstacle.addAll(game.getLevel().getWalls());
         game.decMaxScore(game.getLevel().getWalls().size());
         Snake snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
+        snek.setSkin(game.getSkin());
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
 
         GameView gameView = new GameView(game);

@@ -17,6 +17,7 @@ public class Game {
     private final List<Level> levels;
     private int levelIndex = 0;
     private final DoublePoints doublePoints = new DoublePoints();
+    private Skin skin = Skin.CLASSIC;
 
 
     public Game(int x, int y, boolean powerUp, char difficulty) {
@@ -123,5 +124,12 @@ public class Game {
 
     public DoublePoints getDoublePoints() {
         return doublePoints;
+    }
+    public Skin getSkin() {
+        return skin;
+    }
+
+    public void setSkin(Skin skin) {
+        this.skin = skin;
     }
 }

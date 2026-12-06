@@ -177,6 +177,7 @@ public class GameController {
         animation.stop();
         obstacle.reset();
         snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
+        snek.setSkin(game.getSkin());
 
         List<Point> walls = game.getLevel().getWalls();
         obstacle.addAll(walls);

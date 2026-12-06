@@ -4,13 +4,36 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 
-<AnchorPane id="backgroundPane" maxHeight="400.0" maxWidth="550.0" minHeight="400.0" minWidth="550.0" prefHeight="400.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.comp2042.controller.MainMenuController">
+<AnchorPane id="backgroundPane" fx:id="menuRoot" maxHeight="400.0" maxWidth="550.0" minHeight="400.0" minWidth="550.0" prefHeight="400.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.comp2042.controller.MainMenuController">
     <stylesheets>
         <URL value="@styling.css" />
     </stylesheets>
     <children>
-        <Label id="title" alignment="CENTER" contentDisplay="CENTER" layoutY="110.0" prefHeight="35.0" prefWidth="550.0" text="Snake Game" textAlignment="CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
-        <Button fx:id="btn_start" layoutY="180.0" minHeight="40.0" minWidth="115.0" mnemonicParsing="false" onAction="#handleStart" prefHeight="40.0" prefWidth="115.0" styleClass="startAndQuitBtn" text="Start" textFill="WHITE" AnchorPane.leftAnchor="217.5" />
+        <Button fx:id="btn_start" layoutX="217.5" layoutY="150.0" prefHeight="40.0" prefWidth="115.0" mnemonicParsing="false" onAction="#handleStart" styleClass="menuBtn" text="START" />
+
+        <HBox styleClass="optionRow" alignment="CENTER_LEFT" layoutX="120.0" layoutY="205.0" prefWidth="310.0" spacing="8.0">
+            <Label styleClass="optionName" text="Skin" prefWidth="110.0" />
+            <Button styleClass="arrowBtn" text="&lt;" onAction="#handleSkinPrevious" />
+            <Label fx:id="skinValue" styleClass="optionValue" text="Classic" prefWidth="90.0" alignment="CENTER" />
+            <Button styleClass="arrowBtn" text="&gt;" onAction="#handleSkinNext" />
+        </HBox>
+
+        <HBox styleClass="optionRow" alignment="CENTER_LEFT" layoutX="120.0" layoutY="243.0" prefWidth="310.0" spacing="8.0">
+            <Label styleClass="optionName" text="Difficulty" prefWidth="110.0" />
+            <Button styleClass="arrowBtn" text="&lt;" onAction="#handleDifficultyPrevious" />
+            <Label fx:id="difficultyValue" styleClass="optionValue" text="Normal" prefWidth="90.0" alignment="CENTER" />
+            <Button styleClass="arrowBtn" text="&gt;" onAction="#handleDifficultyNext" />
+        </HBox>
+
+        <HBox styleClass="optionRow" alignment="CENTER_LEFT" layoutX="120.0" layoutY="281.0" prefWidth="310.0" spacing="8.0">
+            <Label styleClass="optionName" text="Power-ups" prefWidth="110.0" />
+            <Button styleClass="arrowBtn" text="&lt;" onAction="#handlePowerUpToggle" />
+            <Label fx:id="powerUpValue" styleClass="optionValue" text="On" prefWidth="90.0" alignment="CENTER" />
+            <Button styleClass="arrowBtn" text="&gt;" onAction="#handlePowerUpToggle" />
+        </HBox>
+
+        <Button layoutX="217.5" layoutY="335.0" prefHeight="36.0" prefWidth="115.0" mnemonicParsing="false" onAction="#handleQuit" styleClass="menuBtn" text="QUIT" />
     </children>
 </AnchorPane>
