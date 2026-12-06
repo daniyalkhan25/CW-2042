@@ -2,6 +2,7 @@ package com.comp2042.model;
 
 import javafx.scene.image.Image;
 
+/** A gold coin worth 15 points. */
 public class GoldCoin extends Coin {
     private Image image = new Image("resources/views/res/goldcoin.png");
 

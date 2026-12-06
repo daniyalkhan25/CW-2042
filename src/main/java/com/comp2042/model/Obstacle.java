@@ -7,7 +7,7 @@ import java.util.Random;
 
 import javafx.scene.paint.Color;
 
-
+/** All the blocked cells on the board: a level's walls plus obstacles added by the silver coin. */
 public class Obstacle {
     private Color color = Color.BLACK;
     private ArrayList<Point> obstacles = new ArrayList<>();
@@ -19,6 +19,12 @@ public class Obstacle {
        this.y = y;
     }
 
+    /**
+     * Adds random obstacles away from the snake's head, the coin and other obstacles.
+     * Stops adding once there are more than 50.
+     *
+     * @param amount how many to add
+     */
     public void newObstacles(Snake snek, Coin coin, int amount) {
         if (obstacles.size() > 50) {
             return;
@@ -42,6 +48,7 @@ public class Obstacle {
         return obstacles;
     }
 
+    /** Removes every obstacle and wall. */
     public void reset() {
         obstacles.clear();
     }

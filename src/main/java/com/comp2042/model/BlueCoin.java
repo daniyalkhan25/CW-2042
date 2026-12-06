@@ -2,6 +2,7 @@ package com.comp2042.model;
 
 import javafx.scene.image.Image;
 
+/** A blue coin that lets the snake pass through the edges until the next coin is eaten. */
 public class BlueCoin extends Coin {
     private Image image = new Image("resources/views/res/bluecoin.png");
 

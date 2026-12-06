@@ -7,6 +7,10 @@ import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+/**
+ * The player's snake: its head, body, movement and collisions with walls,
+ * obstacles and itself. Also holds the sprites used to draw it.
+ */
 public class Snake {
     private boolean dead = false;
     private boolean hitObstacle = false;
@@ -27,6 +31,14 @@ public class Snake {
     private ImageView imageTail = new ImageView(imgInputTail);
     private int snakeDir = 270;
 
+    /**
+     * Creates a two-cell snake in the middle of the board, facing left.
+     *
+     * @param x        board width in cells
+     * @param y        board height in cells
+     * @param noBorder true if the snake wraps around the edges instead of dying
+     * @param obstacle the walls and obstacles the snake can crash into
+     */
     public Snake(int x, int y, boolean noBorder, Obstacle obstacle) {
         this.obstacle = obstacle;
         this.noBorder = noBorder;
@@ -36,6 +48,12 @@ public class Snake {
         this.gy = y;
     }
 
+    /**
+     * Moves the head one cell and checks for crashes into the border,
+     * an obstacle or the snake's own body.
+     *
+     * @param dir the direction to move in
+     */
     public void move(Direction dir) {
         body.add(new Point(head));
         snakeDir = dir.getAngle();
@@ -69,6 +87,7 @@ public class Snake {
         }
     }
 
+    /** @return 270 if this body part lies horizontally, otherwise 0 (used to rotate the sprite) */
     public int getBodyDir(int bodyCount) {
         if (bodyCount == 0) {
             return 0;
@@ -79,6 +98,13 @@ public class Snake {
         }
     }
 
+    /**
+     * Checks whether the head is on the coin. If not, the tail moves up so the
+     * snake keeps the same length; if so, the snake grows by one.
+     *
+     * @param coin the coin on the board
+     * @return true if the coin was eaten
+     */
     public boolean ateCoin(Coin coin) {
         if (!head.equals(coin.getPos())) {
             body.remove(0);
@@ -90,6 +116,7 @@ public class Snake {
         return head.getX() < 0 || head.getY() < 0 || head.getX() >= gx || head.getY() >= gy;
     }
 
+    /** @return true if the head is inside the snake's own body */
     public boolean hitSelf() {
         return body.contains(head);
     }
@@ -106,10 +133,12 @@ public class Snake {
         return dead;
     }
 
+    /** @return true if the snake died by hitting an obstacle (used for the crash sound) */
     public boolean hitObstacle() {
         return hitObstacle;
     }
 
+    /** Lets the snake pass through the edges for now (blue coin power-up). */
     public void ignoreBorders(boolean ign) {
         ignoreBorders = ign;
     }
@@ -126,6 +155,7 @@ public class Snake {
         return imageTurn;
     }
 
+    /** @return the angle the head is facing, used to rotate its sprite */
     public int getSnakeDir() {
         return snakeDir;
     }

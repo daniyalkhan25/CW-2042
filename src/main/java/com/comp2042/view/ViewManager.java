@@ -12,6 +12,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
+/** Manages the windows: shows the main menu and creates the game window. */
 public class ViewManager {
 
     private final Stage primaryStage;
@@ -25,6 +26,7 @@ public class ViewManager {
         this.primaryStage = primaryStage;
     }
 
+    /** Loads MainMenu.fxml and shows it; if it fails, shows an error and closes. */
     public void initalizeMainMenu() {
         try {
             FXMLLoader loader = new FXMLLoader();
@@ -55,6 +57,7 @@ public class ViewManager {
         return primaryStage;
     }
 
+    /** Creates the window the game is played in. */
     public void initGameStage() {
         gameStage = new Stage();
         gameStage.setTitle("Snake Game");

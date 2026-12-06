@@ -22,6 +22,11 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+
+/**
+ * Draws the game board (background, decorations, walls, coin and snake)
+ * and the on-screen labels: score, level banner, combo pop, game over and win.
+ */
 public class GameView {
 
     public Canvas gridCanvas;
@@ -43,16 +48,19 @@ public class GameView {
     private boolean fullsize = false;
     private int[][] turnArray;
 
+     /** @param game the game whose state is drawn */
     public GameView(Game game) {
         this.game = game;
         clearTurns();
     }
 
+    /** Forgets every corner the snake has turned, used when a level starts. */
     public final void clearTurns() {
         turnArray = new int[game.getWidth()][game.getHeight()];
     }
 
 
+    /** Creates the canvas and all labels for the game screen and draws the first frame. */
     public void makeScene(Scene scene, Snake snek, Coin coin, Obstacle obstacle) {
         Scene gameScene = scene;
         gridCanvas = new Canvas(gameScene.getWidth(), gameScene.getHeight());
@@ -89,6 +97,7 @@ public class GameView {
         showLevelBanner();
     }
 
+    /** Switches fullscreen on or off and scales the board to fit the screen. */
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snek, Coin coin) {
         primaryStage.setFullScreen(fullScreen);
 
@@ -114,6 +123,7 @@ public class GameView {
         drawGrid(coin, snek, obstacle);
     }
 
+    /** Redraws the whole board: floor, decorations, walls, coin and snake. */
     public void drawGrid(Coin coin, Snake snek, Obstacle obstacle) {
         Level.Theme theme = game.getLevel().getTheme();
         double cell = game.getMultiplier() * fullScale;
@@ -287,6 +297,7 @@ public class GameView {
         gc.drawImage(rotatedImage, (point.x * game.getMultiplier()) * fullScale, (point.y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale, game.getMultiplier() * fullScale);
     }
 
+        /** Remembers which way the snake turned at the head so a corner sprite is drawn there. */
         public void turnDir(Snake snek) {
         if ((GameController.lastKey == Direction.LEFT && GameController.key == Direction.UP) || (GameController.lastKey == Direction.DOWN && GameController.key == Direction.RIGHT)) {
             turnArray[(int) snek.getHead().getX()][(int) snek.getHead().getY()] = 2;
@@ -299,6 +310,7 @@ public class GameView {
         } else turnArray[(int) snek.getHead().getX()][(int) snek.getHead().getY()] = 0;
     }
 
+    /** Shows the GAME OVER label when the snake dies and hides it after a restart. */
     public void gameOver(Snake snek) {
         if (snek.getDead() && !gameOverVis) {
             gameOverVis = true;
@@ -309,6 +321,7 @@ public class GameView {
         }
     }
 
+    /** Shows the YOU WON label when the game is won and hides it after a restart. */
     public void gameWon() {
         if (game.gameWon() && !gameWonVis) {
             gameWonVis = true;
@@ -319,6 +332,7 @@ public class GameView {
         }
     }
 
+    /** Updates the top-left text: level, score, and any active x2 or combo timer. */
     public void updateScoreLabel() {
         String text = "Level " + game.getLevelNumber() + " " + game.getLevel().getName() + "   Score: " + game.getScorePoints();
         if (game.getDoublePoints().isActive()) {
@@ -331,6 +345,7 @@ public class GameView {
     }
 
 
+    /** Shows the level number and name in the middle until the player starts moving. */
     public void showLevelBanner() {
         levelLabel.setText("LEVEL " + game.getLevelNumber() + "\n" + game.getLevel().getName().toUpperCase());
         levelLabel.setVisible(true);
@@ -339,6 +354,8 @@ public class GameView {
     public void hideLevelBanner() {
         levelLabel.setVisible(false);
     }
+
+    /** Flashes "COMBO xN!" in the middle for one second. */
     public void showComboPop(int multiplier) {
         comboLabel.setText("COMBO x" + multiplier + "!");
         comboLabel.setVisible(true);

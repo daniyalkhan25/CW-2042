@@ -2,6 +2,7 @@ package com.comp2042.model;
 
 import javafx.scene.image.Image;
 
+/** A silver coin that adds random obstacles to the board when eaten. */
 public class SilverCoin extends Coin {
     private Image image = new Image("resources/views/res/silvercoin.png");
 
