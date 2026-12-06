@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.Random;
+
 
 import javafx.scene.paint.Color;
 
@@ -17,11 +19,15 @@ public class Level {
     /** How walls are drawn: bevelled blocks (bushes, rocks, ice) or water. */
     public enum WallStyle { BLOCK, WATER }
 
+    /** The small floor decoration a level scatters around. It is only drawn and never blocks the snake. */
+    public enum Decor { FLOWER, STARFISH, CACTUS, SNOWFLAKE }
+
+
     /**
      * The colours of a level.
      * background and backgroundAlt make the checkerboard; wallLight and wallDark give walls a bevelled edge.
      */
-    public record Theme(Color background, Color backgroundAlt, Color wall, Color wallLight, Color wallDark, WallStyle style) { }
+    public record Theme(Color background, Color backgroundAlt, Color wall, Color wallLight, Color wallDark, WallStyle style, Decor decor) { }
 
     private final String name;
     private final int target;
@@ -59,6 +65,28 @@ public class Level {
         return theme;
     }
 
+    /** How many decorations each level scatters on the floor. */
+    private static final int DECORATION_COUNT = 10;
+
+    /**
+     * Picks the floor squares that get a decoration. The random generator is seeded with the
+     * level's name, so a level always puts them in the same places and they never jump around.
+     */
+    public List<Point> getDecorations(int width, int height) {
+        Random rnd = new Random(name.hashCode());
+        Set<Point> spots = new LinkedHashSet<>();
+        int tries = 0;
+        while (spots.size() < DECORATION_COUNT && tries < 1000) {
+            Point p = new Point(rnd.nextInt(width), rnd.nextInt(height));
+            if (!walls.contains(p)) {
+                spots.add(p);
+            }
+            tries++;
+        }
+        return new ArrayList<>(spots);
+    }
+
+
     /**
      * Builds the levels for a board of the given size.
      * Wall positions come from the board size, so they stay on the board if the size changes.
@@ -80,8 +108,8 @@ public class Level {
         meadow.addAll(block(2, height - 4, 2));
         meadow.addAll(block(width - 4, height - 4, 2));
         levels.add(new Level("Meadow", 8, 0, new ArrayList<>(meadow), new Theme(
-                Color.web("eef7d6"), Color.web("e2efc4"),
-                Color.web("3f7d32"), Color.web("6fae5c"), Color.web("285221"), WallStyle.BLOCK)));
+                Color.web("1c2b2f"), Color.web("203136"),
+                Color.web("4f8f3a"), Color.web("7fc45c"), Color.web("2c5520"), WallStyle.BLOCK, Decor.FLOWER)));
 
         // Beach: a sea along the bottom with a wavy shoreline, plus two tide pools.
         Set<Point> beach = new LinkedHashSet<>();
@@ -94,8 +122,8 @@ public class Level {
         beach.addAll(block(left, height / 4, 2));
         beach.addAll(block(right - 1, midY - 3, 2));
         levels.add(new Level("Beach", 10, 1.5, new ArrayList<>(beach), new Theme(
-                Color.web("fbefcf"), Color.web("f5e4b8"),
-                Color.web("2f8fd0"), Color.web("bfe6ff"), Color.web("1f6fa6"), WallStyle.WATER)));
+                Color.web("5a4d3a"), Color.web("605240"),
+                Color.web("2f8fd0"), Color.web("9fdcff"), Color.web("1c5f94"), WallStyle.WATER, Decor.STARFISH)));
 
         // Desert: six rock pillars to weave between.
         Set<Point> desert = new LinkedHashSet<>();
@@ -104,8 +132,8 @@ public class Level {
             desert.addAll(block(x, bottom - 1, 2));
         }
         levels.add(new Level("Desert", 12, 3, new ArrayList<>(desert), new Theme(
-                Color.web("f6e3b4"), Color.web("eed59b"),
-                Color.web("8b5a2b"), Color.web("b07a45"), Color.web("5e3b1a"), WallStyle.BLOCK)));
+                Color.web("3b221c"), Color.web("41261f"),
+                Color.web("c0603a"), Color.web("ec9a6a"), Color.web("6e2f1a"), WallStyle.BLOCK, Decor.CACTUS)));
 
         // Ice: a walled frame with a gap in the middle of each side.
         Set<Point> ice = new LinkedHashSet<>();
@@ -122,8 +150,8 @@ public class Level {
             }
         }
         levels.add(new Level("Ice", 15, 4.5, new ArrayList<>(ice), new Theme(
-                Color.web("e4f5ff"), Color.web("d2ecfb"),
-                Color.web("4a90c2"), Color.web("8cc3e8"), Color.web("2d6690"), WallStyle.BLOCK)));
+                Color.web("1e1a33"), Color.web("231e3b"),
+                Color.web("7fe0e6"), Color.web("dcfbff"), Color.web("3f9aa6"), WallStyle.BLOCK, Decor.SNOWFLAKE)));
 
         return levels;
     }

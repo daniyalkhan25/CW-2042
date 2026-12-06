@@ -6,7 +6,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
+
 
 /** Tests that the levels are set up safely and get harder. */
 class LevelTest {
@@ -78,5 +80,23 @@ class LevelTest {
         int before = desert.getWalls().size();
         desert.getWalls().clear();
         assertEquals(before, desert.getWalls().size());
+    }
+
+    @Test
+    void decorationsAreOnTheFloor() {
+        for (Level level : Level.createLevels(SIZE, SIZE)) {
+            List<Point> decorations = level.getDecorations(SIZE, SIZE);
+            assertFalse(decorations.isEmpty(), level.getName() + " has no decorations");
+            for (Point p : decorations) {
+                assertTrue(p.x >= 0 && p.x < SIZE && p.y >= 0 && p.y < SIZE, level.getName() + " decoration off the board: " + p);
+                assertFalse(level.getWalls().contains(p), level.getName() + " decoration on a wall: " + p);
+            }
+        }
+    }
+
+    @Test
+    void decorationsStayInTheSamePlace() {
+        Level meadow = Level.createLevels(SIZE, SIZE).get(0);
+        assertEquals(meadow.getDecorations(SIZE, SIZE), meadow.getDecorations(SIZE, SIZE));
     }
 }
