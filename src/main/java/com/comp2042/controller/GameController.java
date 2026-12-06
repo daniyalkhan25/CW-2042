@@ -137,7 +137,7 @@ public class GameController {
             gameView.scaleToFullscreen(true, stage, obstacle, snek, coin);
             gameView.gameOverLabel.setStyle("-fx-font-size: 50;");
             gameView.gameWonLabel.setStyle("-fx-font-size: 50;");
-            gameView.scoreLabel.setStyle("-fx-font-size: 35;");
+            gameView.scoreLabel.setStyle("-fx-font-size: 20;");
         }
 
         if (event.getCode().equals(KeyCode.MINUS)) {
