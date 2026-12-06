@@ -110,9 +110,13 @@ public class GameView {
         double cell = game.getMultiplier() * fullScale;
 
         drawBackground(theme, cell);
+        for (Point point : game.getLevel().getDecorations(game.getWidth(), game.getHeight())) {
+            drawDecoration(theme.decor(), point.x * cell, point.y * cell, cell);
+        }
         for (Point point : obstacle.getObstacles()) {
             drawWall(theme, point.x * cell, point.y * cell, cell);
         }
+
 
         gc.drawImage(coin.getImage(), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
 
@@ -168,6 +172,50 @@ public class GameView {
         gc.setFill(theme.wallLight());
         gc.fillRoundRect(x + gap + edge, y + gap + edge / 2, size - 2 * edge, edge, edge, edge);
     }
+
+
+    private static final String[] FLOWER = {"..p..", ".ppp.", "ppypp", ".ppp.", "..p.."};
+    private static final String[] STARFISH = {"..o..", "oOOOo", ".oOo.", ".o.o."};
+    private static final String[] CACTUS = {"..K..", "k.K..", "kkK.k", "..Kkk", "..K..", "..k.."};
+    private static final String[] SNOWFLAKE = {"..C..", "c.C.c", ".cCc.", "CCCCC", ".cCc.", "c.C.c", "..C.."};
+
+    /** Draws a small pixel-art decoration in the middle of a floor square. It is only for looks. */
+    private void drawDecoration(Level.Decor decor, double x, double y, double cell) {
+        String[] rows;
+        switch (decor) {
+            case FLOWER:   rows = FLOWER; break;
+            case STARFISH: rows = STARFISH; break;
+            case CACTUS:   rows = CACTUS; break;
+            default:       rows = SNOWFLAKE; break;
+        }
+        double p = cell / 10;
+        double startX = x + (cell - rows[0].length() * p) / 2;
+        double startY = y + (cell - rows.length * p) / 2;
+        for (int r = 0; r < rows.length; r++) {
+            for (int c = 0; c < rows[r].length(); c++) {
+                char ch = rows[r].charAt(c);
+                if (ch != '.') {
+                    gc.setFill(decorColour(ch));
+                    gc.fillRect(startX + c * p, startY + r * p, p, p);
+                }
+            }
+        }
+    }
+
+    /** Returns the colour for one letter of a decoration pattern (see-through so it stays subtle). */
+    private Color decorColour(char ch) {
+        switch (ch) {
+            case 'p': return Color.rgb(242, 140, 177, 0.75);
+            case 'y': return Color.rgb(255, 214, 90, 0.85);
+            case 'o': return Color.rgb(240, 140, 90, 0.8);
+            case 'O': return Color.rgb(255, 190, 130, 0.8);
+            case 'k': return Color.rgb(92, 160, 80, 0.8);
+            case 'K': return Color.rgb(140, 200, 110, 0.8);
+            case 'c': return Color.rgb(180, 240, 255, 0.45);
+            default:  return Color.rgb(230, 250, 255, 0.6);
+        }
+    }
+
     
 
     
