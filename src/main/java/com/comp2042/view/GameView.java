@@ -141,10 +141,10 @@ public class GameView {
 
     private void drawWall(Level.Theme theme, double x, double y, double cell) {
         double edge = cell / 8;
-        gc.setFill(theme.wall());
-        gc.fillRect(x, y, cell, cell);
 
         if (theme.style() == Level.WallStyle.WATER) {
+            gc.setFill(theme.wall());
+            gc.fillRect(x, y, cell, cell);
             gc.setStroke(theme.wallLight());
             gc.setLineWidth(edge);
             gc.beginPath();
@@ -152,15 +152,23 @@ public class GameView {
             gc.quadraticCurveTo(x + cell * 0.325, y + cell * 0.3, x + cell * 0.5, y + cell * 0.5);
             gc.quadraticCurveTo(x + cell * 0.675, y + cell * 0.7, x + cell * 0.85, y + cell * 0.5);
             gc.stroke();
-        } else {
-            gc.setFill(theme.wallLight());
-            gc.fillRect(x, y, cell, edge);
-            gc.fillRect(x, y, edge, cell);
-            gc.setFill(theme.wallDark());
-            gc.fillRect(x, y + cell - edge, cell, edge);
-            gc.fillRect(x + cell - edge, y, edge, cell);
+            return;
         }
+
+        double gap = cell / 20;
+        double size = cell - 2 * gap;
+        double arc = cell / 4;
+
+        gc.setFill(theme.wallDark());
+        gc.fillRoundRect(x + gap, y + gap, size, size, arc, arc);
+
+        gc.setFill(theme.wall());
+        gc.fillRoundRect(x + gap, y + gap, size, size - edge, arc, arc);
+
+        gc.setFill(theme.wallLight());
+        gc.fillRoundRect(x + gap + edge, y + gap + edge / 2, size - 2 * edge, edge, edge, edge);
     }
+    
 
     
 
