@@ -23,16 +23,16 @@ public class Game {
 
     public Game(int x, int y, boolean powerUp, char difficulty) {
         if (difficulty == 'E') {
-            speed = 8.5;
+            speed = 6.5;
             noBorder = true;
         } else if (difficulty == 'N') {
-            speed = 8.5;
+            speed = 7.5;
             noBorder = false;
         } else if (difficulty == 'H') {
-            speed = 13;
+            speed = 11;
             noBorder = false;
         } else {
-            speed = 8.5;
+            speed = 7.5;
             noBorder = false;
         }
 
