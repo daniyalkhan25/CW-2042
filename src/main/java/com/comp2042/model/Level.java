@@ -80,8 +80,8 @@ public class Level {
         meadow.addAll(block(2, height - 4, 2));
         meadow.addAll(block(width - 4, height - 4, 2));
         levels.add(new Level("Meadow", 8, 0, new ArrayList<>(meadow), new Theme(
-                Color.web("eef7d6"), Color.web("e2efc4"),
-                Color.web("3f7d32"), Color.web("6fae5c"), Color.web("285221"), WallStyle.BLOCK)));
+                Color.web("1c2b2f"), Color.web("203136"),
+                Color.web("4f8f3a"), Color.web("7fc45c"), Color.web("2c5520"), WallStyle.BLOCK)));
 
         // Beach: a sea along the bottom with a wavy shoreline, plus two tide pools.
         Set<Point> beach = new LinkedHashSet<>();
@@ -94,8 +94,8 @@ public class Level {
         beach.addAll(block(left, height / 4, 2));
         beach.addAll(block(right - 1, midY - 3, 2));
         levels.add(new Level("Beach", 10, 1.5, new ArrayList<>(beach), new Theme(
-                Color.web("fbefcf"), Color.web("f5e4b8"),
-                Color.web("2f8fd0"), Color.web("bfe6ff"), Color.web("1f6fa6"), WallStyle.WATER)));
+                Color.web("2a3442"), Color.web("2e3948"),
+                Color.web("2f8fd0"), Color.web("9fdcff"), Color.web("1c5f94"), WallStyle.WATER)));
 
         // Desert: six rock pillars to weave between.
         Set<Point> desert = new LinkedHashSet<>();
@@ -104,8 +104,8 @@ public class Level {
             desert.addAll(block(x, bottom - 1, 2));
         }
         levels.add(new Level("Desert", 12, 3, new ArrayList<>(desert), new Theme(
-                Color.web("f6e3b4"), Color.web("eed59b"),
-                Color.web("8b5a2b"), Color.web("b07a45"), Color.web("5e3b1a"), WallStyle.BLOCK)));
+                Color.web("3a2c24"), Color.web("403128"),
+                Color.web("b07a45"), Color.web("e0a868"), Color.web("6b4422"), WallStyle.BLOCK)));
 
         // Ice: a walled frame with a gap in the middle of each side.
         Set<Point> ice = new LinkedHashSet<>();
@@ -122,8 +122,8 @@ public class Level {
             }
         }
         levels.add(new Level("Ice", 15, 4.5, new ArrayList<>(ice), new Theme(
-                Color.web("e4f5ff"), Color.web("d2ecfb"),
-                Color.web("4a90c2"), Color.web("8cc3e8"), Color.web("2d6690"), WallStyle.BLOCK)));
+                Color.web("1e1a33"), Color.web("231e3b"),
+                Color.web("7fe0e6"), Color.web("dcfbff"), Color.web("3f9aa6"), WallStyle.BLOCK)));
 
         return levels;
     }
