@@ -16,6 +16,8 @@ public class Game {
     private boolean noBorder;
     private final List<Level> levels;
     private int levelIndex = 0;
+    private final DoublePoints doublePoints = new DoublePoints();
+
 
     public Game(int x, int y, boolean powerUp, char difficulty) {
         if (difficulty == 'E') {
@@ -69,6 +71,7 @@ public class Game {
         scorePoints = 0;
         maxScore = width * height - 2;
         levelIndex = 0;
+        doublePoints.reset();
     }
 
     public Color getColor() {
@@ -80,7 +83,7 @@ public class Game {
     }
 
     public void addPoints(int n) {
-        scorePoints += n;
+        scorePoints += n * doublePoints.getMultiplier();
     }
 
     public int getScorePoints() {
@@ -115,5 +118,10 @@ public class Game {
         levelIndex++;
         score = 0;
         maxScore = width * height - 2;
+        doublePoints.reset();
+    }
+
+    public DoublePoints getDoublePoints() {
+        return doublePoints;
     }
 }

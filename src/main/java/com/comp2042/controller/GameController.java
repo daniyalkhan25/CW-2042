@@ -8,6 +8,7 @@ import com.comp2042.model.BlueCoin;
 import com.comp2042.model.Coin;
 import com.comp2042.model.CoinFactory;
 import com.comp2042.model.Direction;
+import com.comp2042.model.DoubleCoin;
 import com.comp2042.model.Game;
 import com.comp2042.model.KeyQueue;
 import com.comp2042.model.Obstacle;
@@ -78,6 +79,7 @@ public class GameController {
             }
 
             snek.move(key);
+            game.getDoublePoints().tick();
 
             if (!snek.getDead() && snek.ateCoin(coin)) {
                 powerCoin();
@@ -209,6 +211,9 @@ public class GameController {
             snek.ignoreBorders(true);
         }
         game.addPoints(coin.getPoints());
+        if (coin.getClass().equals(DoubleCoin.class)) {
+            game.getDoublePoints().activate();
+        }
     }
 
     private void newCoin() {

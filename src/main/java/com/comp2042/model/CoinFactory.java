@@ -5,7 +5,7 @@ import java.util.Random;
 public class CoinFactory {
 
     
-    public enum CoinType { NORMAL, GOLD, RAINBOW, BLUE, SILVER }
+    public enum CoinType { NORMAL, GOLD, RAINBOW, BLUE, SILVER, DOUBLE }
 
     
     private static final int ROLL_RANGE = 12;
@@ -27,6 +27,7 @@ public class CoinFactory {
             case 2: return CoinType.RAINBOW;
             case 3: return CoinType.BLUE;
             case 4: return hasObstacles ? CoinType.NORMAL : CoinType.SILVER;
+            case 5: return CoinType.DOUBLE;
             default: return CoinType.NORMAL;
         }
     }
@@ -37,6 +38,7 @@ public class CoinFactory {
             case RAINBOW: return new RainbowCoin(width, height, snek, obstacle);
             case BLUE:    return new BlueCoin(width, height, snek, obstacle);
             case SILVER:  return new SilverCoin(width, height, snek, obstacle);
+            case DOUBLE:  return new DoubleCoin(width, height, snek, obstacle);
             default:      return new Coin(width, height, snek, obstacle);
         }
     }

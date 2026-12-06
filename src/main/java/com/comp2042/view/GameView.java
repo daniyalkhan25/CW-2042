@@ -255,8 +255,13 @@ public class GameView {
     }
 
     public void updateScoreLabel() {
-        scoreLabel.setText("Level " + game.getLevelNumber() + " " + game.getLevel().getName() + "   Score: " + game.getScorePoints());
+        String text = "Level " + game.getLevelNumber() + " " + game.getLevel().getName() + "   Score: " + game.getScorePoints();
+        if (game.getDoublePoints().isActive()) {
+            text += "   x2 (" + game.getDoublePoints().getMovesLeft() + ")";
+        }
+        scoreLabel.setText(text);
     }
+
 
     public void showLevelBanner() {
         levelLabel.setText("LEVEL " + game.getLevelNumber() + "\n" + game.getLevel().getName().toUpperCase());

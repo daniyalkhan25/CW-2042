@@ -63,4 +63,30 @@ class DoublePointsTest {
         doublePoints.reset();
         assertFalse(doublePoints.isActive());
     }
+
+    @Test
+    void gameDoublesPointsWhileActive() {
+        Game game = new Game(20, 20, true, 'N');
+        game.addPoints(5);
+        game.getDoublePoints().activate();
+        game.addPoints(5);
+        assertEquals(15, game.getScorePoints());
+    }
+
+    @Test
+    void newGameTurnsDoubleOff() {
+        Game game = new Game(20, 20, true, 'N');
+        game.getDoublePoints().activate();
+        game.resetScore();
+        assertFalse(game.getDoublePoints().isActive());
+    }
+
+    @Test
+    void nextLevelTurnsDoubleOff() {
+        Game game = new Game(20, 20, true, 'N');
+        game.getDoublePoints().activate();
+        game.nextLevel();
+        assertFalse(game.getDoublePoints().isActive());
+    }
+
 }

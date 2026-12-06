@@ -24,13 +24,14 @@ class CoinFactoryTest {
         assertEquals(CoinType.RAINBOW, CoinFactory.typeForRoll(2, true, false));
         assertEquals(CoinType.BLUE, CoinFactory.typeForRoll(3, true, false));
         assertEquals(CoinType.SILVER, CoinFactory.typeForRoll(4, true, false));
+         assertEquals(CoinType.DOUBLE, CoinFactory.typeForRoll(5, true, false));
     }
 
     @Test
     void otherRollsGiveNormalCoins() {
-        // Boundaries: 0, the first roll after the specials (5), and the highest roll (11).
+        // Boundaries: 0, the first roll after the specials (6), and the highest roll (11).
         assertEquals(CoinType.NORMAL, CoinFactory.typeForRoll(0, true, false));
-        assertEquals(CoinType.NORMAL, CoinFactory.typeForRoll(5, true, false));
+        assertEquals(CoinType.NORMAL, CoinFactory.typeForRoll(6,  true, false));
         assertEquals(CoinType.NORMAL, CoinFactory.typeForRoll(11, true, false));
     }
 
@@ -55,6 +56,7 @@ class CoinFactoryTest {
         assertTrue(CoinFactory.build(CoinType.RAINBOW, SIZE, SIZE, snake, obstacle) instanceof RainbowCoin);
         assertTrue(CoinFactory.build(CoinType.BLUE, SIZE, SIZE, snake, obstacle) instanceof BlueCoin);
         assertTrue(CoinFactory.build(CoinType.SILVER, SIZE, SIZE, snake, obstacle) instanceof SilverCoin);
+                assertTrue(CoinFactory.build(CoinType.DOUBLE, SIZE, SIZE, snake, obstacle) instanceof DoubleCoin);
         assertEquals(Coin.class, CoinFactory.build(CoinType.NORMAL, SIZE, SIZE, snake, obstacle).getClass());
     }
 }
