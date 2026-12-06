@@ -9,6 +9,7 @@ import javafx.scene.image.ImageView;
 
 public class Snake {
     private boolean dead = false;
+    private boolean hitObstacle = false;
     private final Point head = new Point();
     private final ArrayList<Point> body = new ArrayList<>();
     private final int gx;
@@ -52,7 +53,9 @@ public class Snake {
         if (!dead && obstacle.getObstacles().contains(head)) {
             head.setLocation(body.get(body.size() - 1));
             dead = true;
+            hitObstacle = true;
         }
+
         if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
             dead = true;
         }
@@ -101,6 +104,10 @@ public class Snake {
 
     public boolean getDead() {
         return dead;
+    }
+
+    public boolean hitObstacle() {
+        return hitObstacle;
     }
 
     public void ignoreBorders(boolean ign) {

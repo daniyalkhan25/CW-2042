@@ -34,6 +34,7 @@ public class GameController {
     private Game game;
     private Stage stage;
     private final AudioClip coinSound = new AudioClip(getClass().getResource("/resources/views/res/coinSound.wav").toExternalForm());
+        private final AudioClip wallHitSound = new AudioClip(getClass().getResource("/resources/views/res/wallHit.wav").toExternalForm());
     private Obstacle obstacle;
 
     public static Direction key = Direction.LEFT;
@@ -79,6 +80,9 @@ public class GameController {
             }
 
             snek.move(key);
+            if (snek.hitObstacle()) {
+                wallHitSound.play();
+            }
             game.getDoublePoints().tick();
 
             if (!snek.getDead() && snek.ateCoin(coin)) {
