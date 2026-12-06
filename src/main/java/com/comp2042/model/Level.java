@@ -75,10 +75,10 @@ public class Level {
 
         // Meadow: open field with a bush in each corner.
         Set<Point> meadow = new LinkedHashSet<>();
-        meadow.addAll(block(1, 1, 2));
-        meadow.addAll(block(width - 3, 1, 2));
-        meadow.addAll(block(1, height - 3, 2));
-        meadow.addAll(block(width - 3, height - 3, 2));
+        meadow.addAll(block(2, 2, 2));
+        meadow.addAll(block(width - 4, 2, 2));
+        meadow.addAll(block(2, height - 4, 2));
+        meadow.addAll(block(width - 4, height - 4, 2));
         levels.add(new Level("Meadow", 8, 0, new ArrayList<>(meadow), new Theme(
                 Color.web("eef7d6"), Color.web("e2efc4"),
                 Color.web("3f7d32"), Color.web("6fae5c"), Color.web("285221"), WallStyle.BLOCK)));
