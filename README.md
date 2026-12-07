@@ -132,6 +132,6 @@ The Maven Wrapper (`./mvnw`) downloads the right Maven version, so Maven does no
 
 ## Assets and Credits
 - Snake, coin and logo sprites and `coinSound.wav`: from the original COMP2042 project.
-- - `wallHit.wav`: Impact Sounds by Kenney (kenney.nl), CC0 licence
+- `wallHit.wav`: Impact Sounds by Kenney (kenney.nl), CC0 licence
 - Purple double-points coin: made by recolouring the original red coin.
 - AI assistance (Claude) was used for guidance, code suggestions, and drafting documentation and the class diagram; see the AI Use Declaration.
